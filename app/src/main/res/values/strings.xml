@@ -50,6 +50,7 @@
 
     <!-- Record Payment Form -->
     <string name="title_record_payment">Record Payment</string>
+    <string name="title_edit_payment">Edit Transaction</string>
     <string name="label_select_investment">Select Investment</string>
     <string name="label_payment_method">Payment Method</string>
     <string name="method_separate">Separate Payment</string>
@@ -134,6 +135,7 @@
     <string name="msg_investment_updated">Investment updated</string>
     <string name="msg_investment_deleted">Investment deleted</string>
     <string name="msg_payment_recorded">Payment recorded</string>
+    <string name="msg_tx_updated">Transaction updated</string>
     <string name="msg_tx_deleted">Transaction deleted</string>
     <string name="msg_export_success">File exported successfully</string>
     <string name="msg_restore_success">Backup restored successfully</string>

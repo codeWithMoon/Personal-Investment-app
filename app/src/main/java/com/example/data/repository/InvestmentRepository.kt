@@ -43,6 +43,10 @@ class InvestmentRepository(private val database: AppDatabase) {
     return transactionDao.insertTransaction(transaction)
   }
 
+  suspend fun updateTransaction(transaction: TransactionEntity) {
+    transactionDao.updateTransaction(transaction)
+  }
+
   suspend fun deleteTransaction(transactionId: Long) {
     transactionDao.deleteTransactionById(transactionId)
   }

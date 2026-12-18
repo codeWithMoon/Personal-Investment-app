@@ -198,6 +198,63 @@ class MainViewModel(
     }
   }
 
+  fun updateSeparatePayment(
+    existing: TransactionEntity,
+    investmentId: Long,
+    transactionType: TransactionType,
+    amount: Double,
+    date: Long,
+    notes: String,
+  ) {
+    val roundedAmount = FinancialCalculator.roundCurrency(amount)
+    val capitalPortion =
+      if (transactionType == TransactionType.CAPITAL_RETURNED) roundedAmount else 0.0
+    val profitPortion =
+      if (transactionType == TransactionType.PROFIT_RECEIVED) roundedAmount else 0.0
+
+    viewModelScope.launch {
+      repository.updateTransaction(
+        existing.copy(
+          investmentId = investmentId,
+          transactionType = transactionType,
+          amount = roundedAmount,
+          capitalReturned = capitalPortion,
+          profitReceived = profitPortion,
+          paymentMethod = PaymentMethod.SEPARATE,
+          date = date,
+          notes = notes.trim(),
+        )
+      )
+      _events.emit(UiEvent.ShowMessage(R.string.msg_tx_updated))
+    }
+  }
+
+  fun updateCombinedPayment(
+    existing: TransactionEntity,
+    investmentId: Long,
+    totalAmount: Double,
+    capitalPortion: Double,
+    profitPortion: Double,
+    date: Long,
+    notes: String,
+  ) {
+    viewModelScope.launch {
+      repository.updateTransaction(
+        existing.copy(
+          investmentId = investmentId,
+          transactionType = TransactionType.COMBINED_PAYMENT,
+          amount = FinancialCalculator.roundCurrency(totalAmount),
+          capitalReturned = FinancialCalculator.roundCurrency(capitalPortion),
+          profitReceived = FinancialCalculator.roundCurrency(profitPortion),
+          paymentMethod = PaymentMethod.COMBINED,
+          date = date,
+          notes = notes.trim(),
+        )
+      )
+      _events.emit(UiEvent.ShowMessage(R.string.msg_tx_updated))
+    }
+  }
+
   fun deleteTransaction(transactionId: Long) {
     viewModelScope.launch {
       repository.deleteTransaction(transactionId)

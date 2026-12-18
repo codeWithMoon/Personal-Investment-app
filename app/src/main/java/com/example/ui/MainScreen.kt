@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.data.local.InvestmentEntity
+import com.example.data.local.TransactionEntity
 import com.example.data.model.AppLanguage
 import com.example.ui.components.ActionButtonsRow
 import com.example.ui.components.DashboardHeader
@@ -114,6 +115,7 @@ private fun DashboardScreen(
   var showAddInvestmentSheet by remember { mutableStateOf(false) }
   var editingInvestment by remember { mutableStateOf<InvestmentEntity?>(null) }
   var showRecordPaymentSheet by remember { mutableStateOf(false) }
+  var editingTransaction by remember { mutableStateOf<TransactionEntity?>(null) }
   var paymentInitialInvestmentId by remember { mutableStateOf<Long?>(null) }
   var showBackupSheet by remember { mutableStateOf(false) }
 
@@ -155,6 +157,7 @@ private fun DashboardScreen(
               if (uiState.investments.isEmpty()) {
                 viewModel.emitMessage(R.string.error_no_investment_selected)
               } else {
+                editingTransaction = null
                 paymentInitialInvestmentId = uiState.investments.firstOrNull()?.investment?.id
                 showRecordPaymentSheet = true
               }
@@ -232,19 +235,35 @@ private fun DashboardScreen(
     )
   }
 
-  // Record Payment Sheet
+  // Record / Edit Payment Sheet
   if (showRecordPaymentSheet && uiState.investments.isNotEmpty()) {
     RecordPaymentSheet(
       investments = uiState.investments,
       initialInvestmentId = paymentInitialInvestmentId,
-      onDismiss = { showRecordPaymentSheet = false },
-      onSaveSeparate = { invId, type, amount, date, notes ->
-        viewModel.recordSeparatePayment(invId, type, amount, date, notes)
+      existingTransaction = editingTransaction,
+      onDismiss = {
         showRecordPaymentSheet = false
+        editingTransaction = null
+      },
+      onSaveSeparate = { invId, type, amount, date, notes ->
+        val currentEdit = editingTransaction
+        if (currentEdit == null) {
+          viewModel.recordSeparatePayment(invId, type, amount, date, notes)
+        } else {
+          viewModel.updateSeparatePayment(currentEdit, invId, type, amount, date, notes)
+        }
+        showRecordPaymentSheet = false
+        editingTransaction = null
       },
       onSaveCombined = { invId, total, capital, profit, date, notes ->
-        viewModel.recordCombinedPayment(invId, total, capital, profit, date, notes)
+        val currentEdit = editingTransaction
+        if (currentEdit == null) {
+          viewModel.recordCombinedPayment(invId, total, capital, profit, date, notes)
+        } else {
+          viewModel.updateCombinedPayment(currentEdit, invId, total, capital, profit, date, notes)
+        }
         showRecordPaymentSheet = false
+        editingTransaction = null
       },
     )
   }
@@ -262,7 +281,13 @@ private fun DashboardScreen(
         viewModel.deleteInvestment(selectedSummary.investment.id)
       },
       onRecordPaymentForInvestment = {
+        editingTransaction = null
         paymentInitialInvestmentId = selectedSummary.investment.id
+        showRecordPaymentSheet = true
+      },
+      onEditTransaction = { tx ->
+        editingTransaction = tx
+        paymentInitialInvestmentId = tx.investmentId
         showRecordPaymentSheet = true
       },
       onDeleteTransaction = { txId -> viewModel.deleteTransaction(txId) },

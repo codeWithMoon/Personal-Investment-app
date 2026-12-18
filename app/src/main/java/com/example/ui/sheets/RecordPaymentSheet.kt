@@ -45,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.local.TransactionEntity
 import com.example.data.model.PaymentMethod
 import com.example.data.model.TransactionType
 import com.example.domain.FinancialCalculator
@@ -70,6 +71,7 @@ private val SEPARATE_TYPES =
 fun RecordPaymentSheet(
   investments: List<InvestmentSummary>,
   initialInvestmentId: Long?,
+  existingTransaction: TransactionEntity? = null,
   onDismiss: () -> Unit,
   onSaveSeparate: (
     investmentId: Long,
@@ -89,27 +91,71 @@ fun RecordPaymentSheet(
 ) {
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-  var selectedId by remember(initialInvestmentId, investments) {
+  var selectedId by remember(initialInvestmentId, existingTransaction, investments) {
     mutableStateOf(
-      initialInvestmentId?.takeIf { id -> investments.any { it.investment.id == id } }
+      existingTransaction?.investmentId?.takeIf { id -> investments.any { it.investment.id == id } }
+        ?: initialInvestmentId?.takeIf { id -> investments.any { it.investment.id == id } }
         ?: investments.firstOrNull()?.investment?.id
     )
   }
   val selectedSummary = investments.firstOrNull { it.investment.id == selectedId }
 
   var dropdownExpanded by remember { mutableStateOf(false) }
-  var paymentMethod by remember { mutableStateOf(PaymentMethod.SEPARATE) }
-  var separateType by remember { mutableStateOf(TransactionType.CAPITAL_RETURNED) }
-  var separateAmountText by remember { mutableStateOf("") }
+  var paymentMethod by remember(existingTransaction) {
+    mutableStateOf(existingTransaction?.paymentMethod ?: PaymentMethod.SEPARATE)
+  }
+  var separateType by remember(existingTransaction) {
+    mutableStateOf(
+      existingTransaction?.transactionType?.takeIf { it != TransactionType.COMBINED_PAYMENT }
+        ?: TransactionType.CAPITAL_RETURNED
+    )
+  }
+  var separateAmountText by remember(existingTransaction) {
+    mutableStateOf(
+      if (existingTransaction != null && existingTransaction.paymentMethod == PaymentMethod.SEPARATE) {
+        Formatters.formatPlainNumber(existingTransaction.amount)
+      } else {
+        ""
+      }
+    )
+  }
 
   // Combined payment fields
-  var totalReceivedText by remember { mutableStateOf("") }
-  var isTotalManuallyEdited by remember { mutableStateOf(false) }
-  var capitalPortionText by remember { mutableStateOf("") }
-  var profitPortionText by remember { mutableStateOf("") }
+  var totalReceivedText by remember(existingTransaction) {
+    mutableStateOf(
+      if (existingTransaction != null && existingTransaction.paymentMethod == PaymentMethod.COMBINED) {
+        Formatters.formatPlainNumber(existingTransaction.amount)
+      } else {
+        ""
+      }
+    )
+  }
+  var isTotalManuallyEdited by remember(existingTransaction) { mutableStateOf(false) }
+  var capitalPortionText by remember(existingTransaction) {
+    mutableStateOf(
+      if (existingTransaction != null && existingTransaction.paymentMethod == PaymentMethod.COMBINED) {
+        Formatters.formatPlainNumber(existingTransaction.capitalReturned)
+      } else {
+        ""
+      }
+    )
+  }
+  var profitPortionText by remember(existingTransaction) {
+    mutableStateOf(
+      if (existingTransaction != null && existingTransaction.paymentMethod == PaymentMethod.COMBINED) {
+        Formatters.formatPlainNumber(existingTransaction.profitReceived)
+      } else {
+        ""
+      }
+    )
+  }
 
-  var dateMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
-  var notes by remember { mutableStateOf("") }
+  var dateMillis by remember(existingTransaction) {
+    mutableLongStateOf(existingTransaction?.date ?: System.currentTimeMillis())
+  }
+  var notes by remember(existingTransaction) {
+    mutableStateOf(existingTransaction?.notes ?: "")
+  }
   var allowExceedRemaining by remember { mutableStateOf(false) }
   var errorText by remember { mutableStateOf<String?>(null) }
 
@@ -139,7 +185,21 @@ fun RecordPaymentSheet(
       PaymentMethod.COMBINED -> capValue
     }
 
-  val remainingCapital = selectedSummary?.remainingCapital ?: 0.0
+  val priorCapitalReturnedFromThisTx =
+    if (existingTransaction != null && existingTransaction.investmentId == selectedId) {
+      when (existingTransaction.paymentMethod) {
+        PaymentMethod.COMBINED -> existingTransaction.capitalReturned
+        PaymentMethod.SEPARATE ->
+          if (existingTransaction.transactionType == TransactionType.CAPITAL_RETURNED) {
+            existingTransaction.amount
+          } else 0.0
+      }
+    } else 0.0
+
+  val remainingCapital =
+    FinancialCalculator.roundCurrency(
+      (selectedSummary?.remainingCapital ?: 0.0) + priorCapitalReturnedFromThisTx
+    )
   val exceedsRemaining =
     selectedSummary != null &&
       capitalBeingReturned > 0.0 &&
@@ -177,7 +237,11 @@ fun RecordPaymentSheet(
         verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
       Text(
-        text = stringResource(R.string.title_record_payment),
+        text =
+          stringResource(
+            if (existingTransaction == null) R.string.title_record_payment
+            else R.string.title_edit_payment
+          ),
         style = MaterialTheme.typography.headlineSmall,
         color = MaterialTheme.colorScheme.onSurface,
       )
@@ -483,7 +547,11 @@ fun RecordPaymentSheet(
           modifier = Modifier.weight(1f).heightIn(min = 50.dp).testTag("save_payment_button"),
           shape = MaterialTheme.shapes.medium,
         ) {
-          Text(stringResource(R.string.btn_save))
+          Text(
+            stringResource(
+              if (existingTransaction == null) R.string.btn_save else R.string.btn_update
+            )
+          )
         }
       }
     }

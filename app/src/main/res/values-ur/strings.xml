@@ -50,6 +50,7 @@
 
     <!-- Record Payment Form -->
     <string name="title_record_payment">رقم کی وصولی درج کریں</string>
+    <string name="title_edit_payment">لین دین میں ترمیم کریں</string>
     <string name="label_select_investment">سرمایہ کاری منتخب کریں</string>
     <string name="label_payment_method">ادائیگی کا طریقہ</string>
     <string name="method_separate">الگ الگ ادائیگی</string>
@@ -134,6 +135,7 @@
     <string name="msg_investment_updated">سرمایہ کاری اپ ڈیٹ ہو گئی</string>
     <string name="msg_investment_deleted">سرمایہ کاری حذف ہو گئی</string>
     <string name="msg_payment_recorded">وصولی درج ہو گئی</string>
+    <string name="msg_tx_updated">لین دین اپ ڈیٹ ہو گیا</string>
     <string name="msg_tx_deleted">لین دین حذف ہو گیا</string>
     <string name="msg_export_success">فائل کامیابی سے محفوظ ہو گئی</string>
     <string name="msg_restore_success">بیک اپ کامیابی سے بحال ہو گیا</string>

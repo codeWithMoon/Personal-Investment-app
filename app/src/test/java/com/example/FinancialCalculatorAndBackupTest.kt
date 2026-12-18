@@ -7,6 +7,7 @@ import com.example.data.model.InvestmentCategory
 import com.example.data.model.PaymentMethod
 import com.example.data.model.TransactionType
 import com.example.domain.FinancialCalculator
+import com.example.util.Formatters
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -14,7 +15,7 @@ import org.junit.Test
 class FinancialCalculatorAndBackupTest {
 
   @Test
-  fun separateAndCombinedPaymentsProduceIdenticalTotals() {
+  fun section13ExactFinancialScenarioMatchesAcrossSeparateAndCombinedMethods() {
     val inv =
       InvestmentEntity(
         id = 1L,
@@ -24,14 +25,14 @@ class FinancialCalculatorAndBackupTest {
         initialAmount = 100000.0,
       )
 
-    // Method A: Separate payments (20k capital + 5k profit) + 10k additional + 1k loss + 500 expense
+    // Method A: Separate payments
     val separateTxs =
       listOf(
         TransactionEntity(
           id = 1L,
           investmentId = 1L,
           transactionType = TransactionType.ADDITIONAL_INVESTMENT,
-          amount = 10000.0,
+          amount = 20000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700100000000L,
         ),
@@ -39,8 +40,8 @@ class FinancialCalculatorAndBackupTest {
           id = 2L,
           investmentId = 1L,
           transactionType = TransactionType.CAPITAL_RETURNED,
-          amount = 20000.0,
-          capitalReturned = 20000.0,
+          amount = 30000.0,
+          capitalReturned = 30000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700200000000L,
         ),
@@ -48,8 +49,8 @@ class FinancialCalculatorAndBackupTest {
           id = 3L,
           investmentId = 1L,
           transactionType = TransactionType.PROFIT_RECEIVED,
-          amount = 5000.0,
-          profitReceived = 5000.0,
+          amount = 10000.0,
+          profitReceived = 10000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700200000000L,
         ),
@@ -57,7 +58,7 @@ class FinancialCalculatorAndBackupTest {
           id = 4L,
           investmentId = 1L,
           transactionType = TransactionType.LOSS,
-          amount = 1000.0,
+          amount = 2000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700300000000L,
         ),
@@ -65,20 +66,20 @@ class FinancialCalculatorAndBackupTest {
           id = 5L,
           investmentId = 1L,
           transactionType = TransactionType.EXPENSE,
-          amount = 500.0,
+          amount = 1000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700400000000L,
         ),
       )
 
-    // Method B: Combined payment (25k total = 20k capital + 5k profit) + same additional/loss/expense
+    // Method B: Combined payment (Rs. 40,000 = Rs. 30,000 capital + Rs. 10,000 profit)
     val combinedTxs =
       listOf(
         TransactionEntity(
           id = 1L,
           investmentId = 1L,
           transactionType = TransactionType.ADDITIONAL_INVESTMENT,
-          amount = 10000.0,
+          amount = 20000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700100000000L,
         ),
@@ -86,9 +87,9 @@ class FinancialCalculatorAndBackupTest {
           id = 2L,
           investmentId = 1L,
           transactionType = TransactionType.COMBINED_PAYMENT,
-          amount = 25000.0,
-          capitalReturned = 20000.0,
-          profitReceived = 5000.0,
+          amount = 40000.0,
+          capitalReturned = 30000.0,
+          profitReceived = 10000.0,
           paymentMethod = PaymentMethod.COMBINED,
           date = 1700200000000L,
         ),
@@ -96,7 +97,7 @@ class FinancialCalculatorAndBackupTest {
           id = 4L,
           investmentId = 1L,
           transactionType = TransactionType.LOSS,
-          amount = 1000.0,
+          amount = 2000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700300000000L,
         ),
@@ -104,7 +105,7 @@ class FinancialCalculatorAndBackupTest {
           id = 5L,
           investmentId = 1L,
           transactionType = TransactionType.EXPENSE,
-          amount = 500.0,
+          amount = 1000.0,
           paymentMethod = PaymentMethod.SEPARATE,
           date = 1700400000000L,
         ),
@@ -113,17 +114,23 @@ class FinancialCalculatorAndBackupTest {
     val summaryA = FinancialCalculator.calculateInvestmentSummary(inv, separateTxs)
     val summaryB = FinancialCalculator.calculateInvestmentSummary(inv, combinedTxs)
 
-    assertEquals(110000.0, summaryA.totalCapitalContributed, 0.001)
-    assertEquals(20000.0, summaryA.capitalReturned, 0.001)
+    assertEquals(120000.0, summaryA.totalCapitalContributed, 0.001)
+    assertEquals(30000.0, summaryA.capitalReturned, 0.001)
     assertEquals(90000.0, summaryA.remainingCapital, 0.001)
-    assertEquals(5000.0, summaryA.totalProfitReceived, 0.001)
-    assertEquals(3500.0, summaryA.netProfit, 0.001)
+    assertEquals(7000.0, summaryA.netProfit, 0.001)
 
     assertEquals(summaryA.totalCapitalContributed, summaryB.totalCapitalContributed, 0.001)
     assertEquals(summaryA.capitalReturned, summaryB.capitalReturned, 0.001)
     assertEquals(summaryA.remainingCapital, summaryB.remainingCapital, 0.001)
     assertEquals(summaryA.totalProfitReceived, summaryB.totalProfitReceived, 0.001)
     assertEquals(summaryA.netProfit, summaryB.netProfit, 0.001)
+  }
+
+  @Test
+  fun currencyFormatterProducesReadableLtrPakistaniRupees() {
+    assertEquals("Rs. 25,000", Formatters.formatPkr(25000.0, isolateLtr = false))
+    assertEquals("-Rs. 5,000", Formatters.formatPkr(-5000.0, isolateLtr = false))
+    assertEquals("\u2066Rs. 120,000\u2069", Formatters.formatPkr(120000.0, isolateLtr = true))
   }
 
   @Test

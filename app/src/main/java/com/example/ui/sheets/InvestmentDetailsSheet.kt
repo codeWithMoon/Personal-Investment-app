@@ -71,6 +71,7 @@ fun InvestmentDetailsSheet(
   onEditInvestment: () -> Unit,
   onDeleteInvestment: () -> Unit,
   onRecordPaymentForInvestment: () -> Unit,
+  onEditTransaction: (TransactionEntity) -> Unit,
   onDeleteTransaction: (Long) -> Unit,
 ) {
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -302,6 +303,7 @@ fun InvestmentDetailsSheet(
           summary.transactions.forEach { tx ->
             TransactionHistoryRow(
               transaction = tx,
+              onEditClick = { onEditTransaction(tx) },
               onDeleteClick = { txToDelete = tx },
             )
           }
@@ -400,6 +402,7 @@ private fun DetailRow(
 @Composable
 private fun TransactionHistoryRow(
   transaction: TransactionEntity,
+  onEditClick: () -> Unit,
   onDeleteClick: () -> Unit,
 ) {
   val amountColor =
@@ -420,7 +423,7 @@ private fun TransactionHistoryRow(
     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+      modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -463,6 +466,17 @@ private fun TransactionHistoryRow(
           fontWeight = FontWeight.Bold,
           color = amountColor,
         )
+        IconButton(
+          onClick = onEditClick,
+          modifier = Modifier.testTag("edit_tx_btn_${transaction.id}"),
+        ) {
+          Icon(
+            imageVector = Icons.Outlined.Edit,
+            contentDescription = stringResource(R.string.btn_edit),
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
+          )
+        }
         IconButton(
           onClick = onDeleteClick,
           modifier = Modifier.testTag("delete_tx_btn_${transaction.id}"),
