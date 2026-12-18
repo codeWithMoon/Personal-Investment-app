@@ -243,11 +243,19 @@ class ExampleRobolectricTest {
     composeTestRule.setContent { AmanahInvestApp(viewModel = viewModel) }
     composeTestRule.waitForIdle()
 
-    // 1. Add investment Rs. 100,000
+    // 1. Add investment with invalid phone rejected, then valid phone accepted (Rs. 100,000)
     composeTestRule.onNodeWithTag("add_investment_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("input_investment_name").performTextInput("Al-Noor Shop")
     composeTestRule.onNodeWithTag("input_initial_amount").performTextInput("100000")
+    composeTestRule.onNodeWithTag("input_phone").performScrollTo().performTextInput("12345")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("save_investment_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("investment_form_error").performScrollTo().assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag("input_phone").performScrollTo().performTextClearance()
+    composeTestRule.onNodeWithTag("input_phone").performTextInput("0300-1234567")
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("save_investment_button").performClick()
     waitForCondition { viewModel.uiState.value.investments.isNotEmpty() }

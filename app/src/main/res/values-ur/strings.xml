@@ -125,6 +125,7 @@
     <!-- Validation & Feedback Messages -->
     <string name="error_name_required">براہ کرم سرمایہ کاری کا نام درج کریں۔</string>
     <string name="error_amount_positive">براہ کرم صفر سے زیادہ درست رقم درج کریں۔</string>
+    <string name="error_phone_invalid">براہ کرم درست فون نمبر درج کریں (مثلاً 0300-1234567 یا +923001234567)۔</string>
     <string name="error_expected_pct_invalid">متوقع منافع فیصد 0 سے 100 کے درمیان ہونا چاہیے۔</string>
     <string name="error_no_investment_selected">رقم درج کرنے سے پہلے کم از کم ایک سرمایہ کاری شامل کریں۔</string>
     <string name="error_negative_portion">سرمایہ اور منافع کی رقم منفی نہیں ہو سکتی۔</string>

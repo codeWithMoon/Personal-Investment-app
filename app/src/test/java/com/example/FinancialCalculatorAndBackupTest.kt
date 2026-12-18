@@ -8,7 +8,9 @@ import com.example.data.model.PaymentMethod
 import com.example.data.model.TransactionType
 import com.example.domain.FinancialCalculator
 import com.example.util.Formatters
+import com.example.util.InputValidators
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -163,5 +165,22 @@ class FinancialCalculatorAndBackupTest {
     assertTrue(csv.startsWith("\uFEFF"))
     assertTrue(csv.contains("\"Ali Dairy, Lahore\""))
     assertTrue(csv.contains("COMBINED_PAYMENT"))
+  }
+
+  @Test
+  fun optionalPhoneValidationAcceptsValidAndRejectsInvalidFormats() {
+    assertTrue(InputValidators.isValidOptionalPhone(""))
+    assertTrue(InputValidators.isValidOptionalPhone("   "))
+    assertTrue(InputValidators.isValidOptionalPhone("03001234567"))
+    assertTrue(InputValidators.isValidOptionalPhone("0300-1234567"))
+    assertTrue(InputValidators.isValidOptionalPhone("+92 300 1234567"))
+    assertTrue(InputValidators.isValidOptionalPhone("00923001234567"))
+    assertTrue(InputValidators.isValidOptionalPhone("021-35801234"))
+
+    assertFalse(InputValidators.isValidOptionalPhone("abc"))
+    assertFalse(InputValidators.isValidOptionalPhone("12345"))
+    assertFalse(InputValidators.isValidOptionalPhone("030012345"))
+    assertFalse(InputValidators.isValidOptionalPhone("+92300123"))
+    assertFalse(InputValidators.isValidOptionalPhone("0300+1234567"))
   }
 }

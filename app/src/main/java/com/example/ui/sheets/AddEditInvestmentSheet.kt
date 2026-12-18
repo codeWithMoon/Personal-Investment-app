@@ -41,6 +41,7 @@ import com.example.data.model.InvestmentCategory
 import com.example.ui.components.DatePickerField
 import com.example.ui.components.localizedLabel
 import com.example.util.Formatters
+import com.example.util.InputValidators
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -114,6 +115,7 @@ fun AddEditInvestmentSheet(
             errorResId = null
           },
           label = { Text(stringResource(R.string.field_investment_name)) },
+          isError = errorResId == R.string.error_name_required,
           singleLine = true,
           modifier = Modifier.fillMaxWidth().testTag("input_investment_name"),
         )
@@ -145,6 +147,7 @@ fun AddEditInvestmentSheet(
             errorResId = null
           },
           label = { Text(stringResource(R.string.field_initial_amount)) },
+          isError = errorResId == R.string.error_amount_positive,
           singleLine = true,
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
           modifier = Modifier.fillMaxWidth().testTag("input_initial_amount"),
@@ -158,8 +161,18 @@ fun AddEditInvestmentSheet(
 
         OutlinedTextField(
           value = phone,
-          onValueChange = { phone = it },
+          onValueChange = {
+            phone = it
+            errorResId = null
+          },
           label = { Text(stringResource(R.string.field_phone_optional)) },
+          isError = errorResId == R.string.error_phone_invalid,
+          supportingText =
+            if (errorResId == R.string.error_phone_invalid) {
+              { Text(stringResource(R.string.error_phone_invalid)) }
+            } else {
+              null
+            },
           singleLine = true,
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
           modifier = Modifier.fillMaxWidth().testTag("input_phone"),
@@ -172,6 +185,7 @@ fun AddEditInvestmentSheet(
             errorResId = null
           },
           label = { Text(stringResource(R.string.field_expected_profit_pct)) },
+          isError = errorResId == R.string.error_expected_pct_invalid,
           singleLine = true,
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
           modifier = Modifier.fillMaxWidth().testTag("input_expected_pct"),
@@ -213,6 +227,7 @@ fun AddEditInvestmentSheet(
           onClick = {
             val trimmedName = name.trim()
             val parsedAmount = amountText.trim().toDoubleOrNull()
+            val trimmedPhone = phone.trim()
             val trimmedPct = expectedPctText.trim()
             val parsedPct = if (trimmedPct.isEmpty()) null else trimmedPct.toDoubleOrNull()
 
@@ -220,6 +235,8 @@ fun AddEditInvestmentSheet(
               trimmedName.isEmpty() -> errorResId = R.string.error_name_required
               parsedAmount == null || parsedAmount <= 0.0 ->
                 errorResId = R.string.error_amount_positive
+              !InputValidators.isValidOptionalPhone(trimmedPhone) ->
+                errorResId = R.string.error_phone_invalid
               trimmedPct.isNotEmpty() &&
                 (parsedPct == null || parsedPct < 0.0 || parsedPct > 100.0) ->
                 errorResId = R.string.error_expected_pct_invalid
@@ -227,7 +244,7 @@ fun AddEditInvestmentSheet(
                 onSave(
                   trimmedName,
                   category,
-                  phone.trim(),
+                  trimmedPhone,
                   investmentDate,
                   parsedAmount,
                   parsedPct,

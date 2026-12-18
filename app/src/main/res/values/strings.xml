@@ -125,6 +125,7 @@
     <!-- Validation & Feedback Messages -->
     <string name="error_name_required">Please enter an investment name.</string>
     <string name="error_amount_positive">Please enter a valid amount greater than zero.</string>
+    <string name="error_phone_invalid">Please enter a valid phone number (e.g. 0300-1234567 or +923001234567).</string>
     <string name="error_expected_pct_invalid">Expected percentage must be between 0 and 100.</string>
     <string name="error_no_investment_selected">Please add an investment before recording a payment.</string>
     <string name="error_negative_portion">Capital and profit portions cannot be negative.</string>
