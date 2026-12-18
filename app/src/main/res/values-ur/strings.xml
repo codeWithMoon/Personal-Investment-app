@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">امانت انویسٹ</string>
+    <string name="app_subtitle">ذاتی سرمایہ کاری کا ریکارڈ</string>
+
+    <!-- Language Switcher -->
+    <string name="language_english">English</string>
+    <string name="language_urdu">اردو</string>
+    <string name="cd_language_selector">زبان منتخب کریں</string>
+
+    <!-- Dashboard Summary Cards -->
+    <string name="summary_total_invested">کل سرمایہ کاری</string>
+    <string name="summary_capital_returned">واپس ملنے والا سرمایہ</string>
+    <string name="summary_remaining_capital">باقی سرمایہ</string>
+    <string name="summary_net_profit">خالص منافع</string>
+
+    <!-- Primary Actions -->
+    <string name="action_add_investment">+ نئی سرمایہ کاری شامل کریں</string>
+    <string name="action_record_payment">+ رقم کی وصولی درج کریں</string>
+    <string name="action_backup_menu">بیک اپ اور بحالی</string>
+
+    <!-- Investment List & Card -->
+    <string name="section_my_investments">میری سرمایہ کاری</string>
+    <string name="investments_count_format">%1$d فعال</string>
+    <string name="label_contributed">کل سرمایہ</string>
+    <string name="label_returned">واپس ملا</string>
+    <string name="label_remaining">باقی</string>
+    <string name="label_net_profit">خالص منافع</string>
+    <string name="label_expected_pct">متوقع منافع: %1$s%%</string>
+
+    <!-- Empty State -->
+    <string name="empty_title">ابھی کوئی سرمایہ کاری درج نہیں</string>
+    <string name="empty_subtitle">سرمایہ اور منافع کا حساب رکھنے کے لیے کسی شخص، دکان یا کاروبار میں پہلی سرمایہ کاری شامل کریں۔</string>
+
+    <!-- Categories -->
+    <string name="category_label">قسم</string>
+    <string name="category_person">شخص</string>
+    <string name="category_shop">دکان</string>
+    <string name="category_company">کمپنی</string>
+    <string name="category_other">دیگر</string>
+
+    <!-- Add / Edit Investment Form -->
+    <string name="title_add_investment">نئی سرمایہ کاری شامل کریں</string>
+    <string name="title_edit_investment">سرمایہ کاری میں ترمیم کریں</string>
+    <string name="field_investment_name">سرمایہ کاری کا نام *</string>
+    <string name="field_phone_optional">فون نمبر (اختیاری)</string>
+    <string name="field_investment_date">سرمایہ کاری کی تاریخ</string>
+    <string name="field_initial_amount">ابتدائی رقم (روپے) *</string>
+    <string name="field_expected_profit_pct">متوقع منافع فیصد (اختیاری)</string>
+    <string name="field_notes_optional">تفصیلات (اختیاری)</string>
+
+    <!-- Record Payment Form -->
+    <string name="title_record_payment">رقم کی وصولی درج کریں</string>
+    <string name="label_select_investment">سرمایہ کاری منتخب کریں</string>
+    <string name="label_payment_method">ادائیگی کا طریقہ</string>
+    <string name="method_separate">الگ الگ ادائیگی</string>
+    <string name="method_combined">مشترکہ ادائیگی</string>
+    <string name="label_transaction_type">لین دین کی قسم</string>
+    <string name="field_amount_pkr">رقم (روپے) *</string>
+    <string name="field_date">تاریخ</string>
+    <string name="field_total_received">کل وصول شدہ رقم (روپے) *</string>
+    <string name="field_capital_portion">سرمایہ کی رقم (روپے)</string>
+    <string name="field_profit_portion">منافع کی رقم (روپے)</string>
+    <string name="hint_auto_calculated_total">سرمایہ اور منافع سے خودکار حساب</string>
+    <string name="action_sync_total">مجموعہ استعمال کریں (%1$s)</string>
+    <string name="label_remaining_capital_hint">باقی سرمایہ: %1$s</string>
+    <string name="override_exceed_capital_label">باقی سرمایہ سے زیادہ واپسی کی اجازت دیں</string>
+
+    <!-- Transaction Types -->
+    <string name="tx_capital_returned">واپس کیا گیا سرمایہ</string>
+    <string name="tx_profit_received">وصول شدہ منافع</string>
+    <string name="tx_loss">نقصان</string>
+    <string name="tx_expense">اخراجات</string>
+    <string name="tx_additional_investment">مزید سرمایہ کاری</string>
+    <string name="tx_combined_payment">مشترکہ ادائیگی</string>
+
+    <!-- Investment Details Sheet -->
+    <string name="title_investment_details">سرمایہ کاری کی تفصیلات</string>
+    <string name="detail_initial_capital">ابتدائی سرمایہ</string>
+    <string name="detail_additional_capital">مزید سرمایہ کاری</string>
+    <string name="detail_total_contributed">کل لگایا گیا سرمایہ</string>
+    <string name="detail_capital_returned">واپس کیا گیا سرمایہ</string>
+    <string name="detail_remaining_capital">باقی سرمایہ</string>
+    <string name="detail_profit_received">وصول شدہ منافع</string>
+    <string name="detail_recorded_losses">درج شدہ نقصان</string>
+    <string name="detail_recorded_expenses">درج شدہ اخراجات</string>
+    <string name="detail_net_profit">خالص منافع</string>
+    <string name="detail_phone">فون نمبر</string>
+    <string name="detail_date">تاریخ</string>
+    <string name="detail_expected_profit">متوقع منافع کا حصہ</string>
+    <string name="detail_notes">تفصیلات</string>
+    <string name="section_transaction_history">لین دین کی تفصیل</string>
+    <string name="empty_transactions">ابھی تک کوئی لین دین درج نہیں ہوا۔</string>
+    <string name="tx_combined_breakdown">سرمایہ: %1$s  •  منافع: %2$s</string>
+
+    <!-- Buttons & Common -->
+    <string name="btn_save">محفوظ کریں</string>
+    <string name="btn_update">اپ ڈیٹ کریں</string>
+    <string name="btn_cancel">منسوخ کریں</string>
+    <string name="btn_delete">حذف کریں</string>
+    <string name="btn_edit">ترمیم</string>
+    <string name="btn_close">بند کریں</string>
+    <string name="btn_confirm">تصدیق کریں</string>
+    <string name="btn_restore">بحال کریں</string>
+    <string name="btn_pick_date">تاریخ بدلیں</string>
+
+    <!-- Confirmation Dialogs -->
+    <string name="confirm_delete_investment_title">سرمایہ کاری حذف کریں؟</string>
+    <string name="confirm_delete_investment_msg">کیا آپ واقعی \"%1$s\" اور اس کے تمام لین دین کی تفصیل حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں ہو سکے گا۔</string>
+    <string name="confirm_delete_tx_title">لین دین حذف کریں؟</string>
+    <string name="confirm_delete_tx_msg">کیا آپ واقعی یہ لین دین (%1$s) حذف کرنا چاہتے ہیں؟ تمام حسابات دوبارہ اپ ڈیٹ ہو جائیں گے۔</string>
+    <string name="confirm_restore_title">بیک اپ سے بحال کریں؟</string>
+    <string name="confirm_restore_msg">بحالی سے آپ کا موجودہ تمام ڈیٹا منتخب کردہ بیک اپ فائل کی %1$d سرمایہ کاریوں اور %2$d لین دین سے بدل جائے گا۔</string>
+
+    <!-- Backup & Restore Sheet -->
+    <string name="backup_title">بیک اپ اور ایکسپورٹ</string>
+    <string name="backup_subtitle">آپ کا تمام ڈیٹا محفوظ طریقے سے صرف آپ کے فون میں رہتا ہے۔</string>
+    <string name="backup_export_json">JSON بیک اپ محفوظ کریں</string>
+    <string name="backup_export_json_desc">مکمل ڈیٹا محفوظ کریں تاکہ بعد میں بحال کیا جا سکے۔</string>
+    <string name="backup_restore_json">JSON بیک اپ سے بحال کریں</string>
+    <string name="backup_restore_json_desc">محفوظ کردہ بیک اپ فائل سے تمام ریکارڈ واپس لائیں۔</string>
+    <string name="backup_export_csv">CSV فائل ایکسپورٹ کریں</string>
+    <string name="backup_export_csv_desc">Excel یا Google Sheets کے لیے ریکارڈ ڈاؤن لوڈ کریں۔</string>
+
+    <!-- Validation & Feedback Messages -->
+    <string name="error_name_required">براہ کرم سرمایہ کاری کا نام درج کریں۔</string>
+    <string name="error_amount_positive">براہ کرم صفر سے زیادہ درست رقم درج کریں۔</string>
+    <string name="error_expected_pct_invalid">متوقع منافع فیصد 0 سے 100 کے درمیان ہونا چاہیے۔</string>
+    <string name="error_no_investment_selected">رقم درج کرنے سے پہلے کم از کم ایک سرمایہ کاری شامل کریں۔</string>
+    <string name="error_negative_portion">سرمایہ اور منافع کی رقم منفی نہیں ہو سکتی۔</string>
+    <string name="error_combined_total_zero">کل وصول شدہ رقم صفر سے زیادہ ہونی چاہیے۔</string>
+    <string name="error_combined_mismatch">سرمایہ کی رقم + منافع کی رقم (%1$s) کل وصول شدہ رقم (%2$s) کے برابر ہونی چاہیے۔</string>
+    <string name="warning_capital_exceeds_remaining">واپس کیا گیا سرمایہ (%1$s) باقی سرمایہ (%2$s) سے زیادہ ہے۔ اگر یہ درست ہے تو نیچے اجازت کا انتخاب کریں۔</string>
+    <string name="msg_investment_saved">سرمایہ کاری محفوظ ہو گئی</string>
+    <string name="msg_investment_updated">سرمایہ کاری اپ ڈیٹ ہو گئی</string>
+    <string name="msg_investment_deleted">سرمایہ کاری حذف ہو گئی</string>
+    <string name="msg_payment_recorded">وصولی درج ہو گئی</string>
+    <string name="msg_tx_deleted">لین دین حذف ہو گیا</string>
+    <string name="msg_export_success">فائل کامیابی سے محفوظ ہو گئی</string>
+    <string name="msg_restore_success">بیک اپ کامیابی سے بحال ہو گیا</string>
+    <string name="msg_backup_error">بیک اپ مکمل نہیں ہو سکا: %1$s</string>
+    <string name="msg_invalid_backup_file">منتخب کردہ فائل درست امانت انویسٹ بیک اپ نہیں ہے۔</string>
+</resources>

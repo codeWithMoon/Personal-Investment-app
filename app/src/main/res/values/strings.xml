@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">Amanah Invest</string>
+    <string name="app_subtitle">Personal Investment Notebook</string>
+
+    <!-- Language Switcher -->
+    <string name="language_english">English</string>
+    <string name="language_urdu">اردو</string>
+    <string name="cd_language_selector">Language selector</string>
+
+    <!-- Dashboard Summary Cards -->
+    <string name="summary_total_invested">Total Invested</string>
+    <string name="summary_capital_returned">Capital Returned</string>
+    <string name="summary_remaining_capital">Remaining Capital</string>
+    <string name="summary_net_profit">Net Profit</string>
+
+    <!-- Primary Actions -->
+    <string name="action_add_investment">+ Add Investment</string>
+    <string name="action_record_payment">+ Record Payment</string>
+    <string name="action_backup_menu">Backup &amp; Restore</string>
+
+    <!-- Investment List & Card -->
+    <string name="section_my_investments">My Investments</string>
+    <string name="investments_count_format">%1$d Active</string>
+    <string name="label_contributed">Contributed</string>
+    <string name="label_returned">Returned</string>
+    <string name="label_remaining">Remaining</string>
+    <string name="label_net_profit">Net Profit</string>
+    <string name="label_expected_pct">Expected: %1$s%%</string>
+
+    <!-- Empty State -->
+    <string name="empty_title">No investments recorded yet</string>
+    <string name="empty_subtitle">Add your first investment with a person, shop, or business to track capital and profits offline.</string>
+
+    <!-- Categories -->
+    <string name="category_label">Category</string>
+    <string name="category_person">Person</string>
+    <string name="category_shop">Shop</string>
+    <string name="category_company">Company</string>
+    <string name="category_other">Other</string>
+
+    <!-- Add / Edit Investment Form -->
+    <string name="title_add_investment">Add Investment</string>
+    <string name="title_edit_investment">Edit Investment</string>
+    <string name="field_investment_name">Investment Name *</string>
+    <string name="field_phone_optional">Phone Number (Optional)</string>
+    <string name="field_investment_date">Investment Date</string>
+    <string name="field_initial_amount">Initial Amount (PKR) *</string>
+    <string name="field_expected_profit_pct">Expected Profit % (Optional)</string>
+    <string name="field_notes_optional">Notes (Optional)</string>
+
+    <!-- Record Payment Form -->
+    <string name="title_record_payment">Record Payment</string>
+    <string name="label_select_investment">Select Investment</string>
+    <string name="label_payment_method">Payment Method</string>
+    <string name="method_separate">Separate Payment</string>
+    <string name="method_combined">Combined Payment</string>
+    <string name="label_transaction_type">Transaction Type</string>
+    <string name="field_amount_pkr">Amount (PKR) *</string>
+    <string name="field_date">Date</string>
+    <string name="field_total_received">Total Amount Received (PKR) *</string>
+    <string name="field_capital_portion">Capital Portion (PKR)</string>
+    <string name="field_profit_portion">Profit Portion (PKR)</string>
+    <string name="hint_auto_calculated_total">Auto-calculated from capital + profit</string>
+    <string name="action_sync_total">Use Sum (%1$s)</string>
+    <string name="label_remaining_capital_hint">Remaining capital: %1$s</string>
+    <string name="override_exceed_capital_label">Allow capital returned to exceed remaining capital</string>
+
+    <!-- Transaction Types -->
+    <string name="tx_capital_returned">Capital Returned</string>
+    <string name="tx_profit_received">Profit Received</string>
+    <string name="tx_loss">Loss</string>
+    <string name="tx_expense">Expense</string>
+    <string name="tx_additional_investment">Additional Investment</string>
+    <string name="tx_combined_payment">Combined Payment</string>
+
+    <!-- Investment Details Sheet -->
+    <string name="title_investment_details">Investment Details</string>
+    <string name="detail_initial_capital">Initial Capital</string>
+    <string name="detail_additional_capital">Additional Investment</string>
+    <string name="detail_total_contributed">Total Capital Contributed</string>
+    <string name="detail_capital_returned">Capital Returned</string>
+    <string name="detail_remaining_capital">Remaining Capital</string>
+    <string name="detail_profit_received">Total Profit Received</string>
+    <string name="detail_recorded_losses">Recorded Losses</string>
+    <string name="detail_recorded_expenses">Recorded Expenses</string>
+    <string name="detail_net_profit">Net Profit</string>
+    <string name="detail_phone">Phone</string>
+    <string name="detail_date">Start Date</string>
+    <string name="detail_expected_profit">Expected Profit Share</string>
+    <string name="detail_notes">Notes</string>
+    <string name="section_transaction_history">Transaction History</string>
+    <string name="empty_transactions">No payments or transactions recorded yet.</string>
+    <string name="tx_combined_breakdown">Capital: %1$s  •  Profit: %2$s</string>
+
+    <!-- Buttons & Common -->
+    <string name="btn_save">Save</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_restore">Restore</string>
+    <string name="btn_pick_date">Change Date</string>
+
+    <!-- Confirmation Dialogs -->
+    <string name="confirm_delete_investment_title">Delete Investment?</string>
+    <string name="confirm_delete_investment_msg">Are you sure you want to delete \"%1$s\" and all its transaction history? This cannot be undone.</string>
+    <string name="confirm_delete_tx_title">Delete Transaction?</string>
+    <string name="confirm_delete_tx_msg">Are you sure you want to delete this transaction (%1$s)? All investment totals will be recalculated.</string>
+    <string name="confirm_restore_title">Restore From Backup?</string>
+    <string name="confirm_restore_msg">Restoring will replace all current investments and transactions with %1$d investments and %2$d transactions from the selected backup file.</string>
+
+    <!-- Backup & Restore Sheet -->
+    <string name="backup_title">Backup &amp; Export</string>
+    <string name="backup_subtitle">All data stays privately on your device unless you export a file.</string>
+    <string name="backup_export_json">Export JSON Backup</string>
+    <string name="backup_export_json_desc">Save a full backup file you can restore later.</string>
+    <string name="backup_restore_json">Restore From JSON Backup</string>
+    <string name="backup_restore_json_desc">Load investments and history from a saved backup.</string>
+    <string name="backup_export_csv">Export CSV Spreadsheet</string>
+    <string name="backup_export_csv_desc">Export investments and transactions for Excel or Sheets.</string>
+
+    <!-- Validation & Feedback Messages -->
+    <string name="error_name_required">Please enter an investment name.</string>
+    <string name="error_amount_positive">Please enter a valid amount greater than zero.</string>
+    <string name="error_expected_pct_invalid">Expected percentage must be between 0 and 100.</string>
+    <string name="error_no_investment_selected">Please add an investment before recording a payment.</string>
+    <string name="error_negative_portion">Capital and profit portions cannot be negative.</string>
+    <string name="error_combined_total_zero">Total amount received must be greater than zero.</string>
+    <string name="error_combined_mismatch">Capital Returned + Profit Received (%1$s) must equal Total Amount Received (%2$s).</string>
+    <string name="warning_capital_exceeds_remaining">Capital returned (%1$s) exceeds remaining capital (%2$s). Enable the override below if this is intentional.</string>
+    <string name="msg_investment_saved">Investment saved</string>
+    <string name="msg_investment_updated">Investment updated</string>
+    <string name="msg_investment_deleted">Investment deleted</string>
+    <string name="msg_payment_recorded">Payment recorded</string>
+    <string name="msg_tx_deleted">Transaction deleted</string>
+    <string name="msg_export_success">File exported successfully</string>
+    <string name="msg_restore_success">Backup restored successfully</string>
+    <string name="msg_backup_error">Could not complete backup action: %1$s</string>
+    <string name="msg_invalid_backup_file">Selected file is not a valid Amanah Invest backup.</string>
+</resources>

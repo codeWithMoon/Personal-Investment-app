@@ -1,0 +1,6 @@
+{
+  "name": "Amanah Invest",
+  "description": "Offline-first personal investment tracker for PKR investments, capital repayments, and profits with English and Urdu support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
