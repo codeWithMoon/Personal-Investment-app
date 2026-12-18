@@ -1,6 +1,8 @@
 package com.example.ui
 
 import android.content.res.Configuration
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ProvidedValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +64,8 @@ fun AmanahInvestApp(viewModel: MainViewModel) {
       if (language == AppLanguage.URDU) Locale.forLanguageTag("ur") else Locale.ENGLISH
     }
   val baseContext = LocalContext.current
+  val activityResultRegistryOwner = LocalActivityResultRegistryOwner.current
+  val onBackPressedDispatcherOwner = LocalOnBackPressedDispatcherOwner.current
   val localizedContext =
     remember(baseContext, locale) {
       val config =
@@ -73,12 +78,16 @@ fun AmanahInvestApp(viewModel: MainViewModel) {
   val layoutDirection =
     if (language == AppLanguage.URDU) LayoutDirection.Rtl else LayoutDirection.Ltr
 
-  CompositionLocalProvider(
-    LocalContext provides localizedContext,
-    LocalConfiguration provides localizedContext.resources.configuration,
-    LocalResources provides localizedContext.resources,
-    LocalLayoutDirection provides layoutDirection,
-  ) {
+  val providedValues = buildList<ProvidedValue<*>> {
+    add(LocalContext provides localizedContext)
+    add(LocalConfiguration provides localizedContext.resources.configuration)
+    add(LocalResources provides localizedContext.resources)
+    add(LocalLayoutDirection provides layoutDirection)
+    activityResultRegistryOwner?.let { add(LocalActivityResultRegistryOwner provides it) }
+    onBackPressedDispatcherOwner?.let { add(LocalOnBackPressedDispatcherOwner provides it) }
+  }
+
+  CompositionLocalProvider(*providedValues.toTypedArray()) {
     AmanahInvestTheme(language = language) {
       DashboardScreen(
         uiState = uiState,

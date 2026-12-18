@@ -226,6 +226,13 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("lang_toggle_ur").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithText("کل سرمایہ کاری").assertIsDisplayed()
+
+    // Open Backup & Restore sheet (verifies ActivityResultRegistryOwner is preserved across localized context)
+    composeTestRule.onNodeWithTag("backup_menu_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("export_json_btn").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("restore_json_btn").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("export_csv_btn").assertIsDisplayed()
   }
 
   @Test
